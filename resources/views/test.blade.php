@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="uz">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -46,7 +45,7 @@
         main {
             background: #fff;
             border-radius: 1rem;
-            padding: 2rem;
+            padding: 2rem 1.25rem;
             box-shadow: 0 24px 60px #050b2466;
             text-align: center;
         }
@@ -121,7 +120,6 @@
             border-radius: .65rem;
             cursor: pointer;
             text-align: left;
-            transition: border-color .15s, background .15s;
         }
 
         button[name=javob]::before {
@@ -129,7 +127,6 @@
             content: counter(variant, upper-alpha);
             display: inline-block;
             width: 1.8rem;
-            height: 1.8rem;
             line-height: 1.8rem;
             margin-right: .8rem;
             border-radius: .4rem;
@@ -145,7 +142,8 @@
             background: #f4f6ff;
         }
 
-        button.asosiy {
+        button.asosiy,
+        button.asosiy:hover {
             text-align: center;
             background: #2b4acb;
             border-color: #2b4acb;
@@ -165,16 +163,190 @@
             padding: .7rem 0;
             border-bottom: 1px solid #edf0f7;
         }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: .85rem;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        th {
+            padding: .6rem .35rem;
+            background: #2b4acb;
+            color: #fff;
+        }
+
+        td {
+            padding: .5rem .35rem;
+        }
+
+        tr:nth-child(odd) td {
+            background: #eef1f7;
+        }
+
+        .base {
+            color: #2f6fde;
+        }
+
+        .past {
+            color: #1f9d6b;
+        }
+
+        .uz {
+            color: #b85f00;
+        }
+
+        .natija {
+            padding: .5rem;
+        }
+
+        .natija .qobiq {
+            max-width: 56rem;
+        }
+
+        .natija header {
+            margin-bottom: .4rem;
+        }
+
+        .natija main {
+            padding: .6rem .75rem;
+        }
+
+        .natija .xabar {
+            margin: 0 0 .3rem;
+            padding: .25rem .6rem;
+            font-size: .8rem;
+        }
+
+        .natija h1 {
+            margin: 0;
+            font-size: 1.6rem;
+        }
+
+        .natija .kichik {
+            margin: 0;
+            font-size: .8rem;
+        }
+
+        .natija ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: .25rem;
+            margin: .4rem 0;
+        }
+
+        .natija li {
+            gap: .35rem;
+            padding: .15rem .5rem;
+            border: 0;
+            border-radius: .4rem;
+            background: #fdecec;
+            font-size: .75rem;
+        }
+
+        .jadvallar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .75rem;
+        }
+
+        .natija table {
+            margin: .3rem 0;
+            font-size: .75rem;
+            line-height: 1.1;
+        }
+
+        .natija th,
+        .natija td {
+            padding: .18rem .3rem;
+        }
+
+        .natija input {
+            width: .75rem;
+            height: .75rem;
+            margin: 0;
+            vertical-align: middle;
+        }
+
+        .natija button {
+            margin-top: .3rem;
+            padding: .45rem;
+        }
+
+        /* to'liq ekran */
+        .natija {
+            padding: 1vh 1vw;
+        }
+
+        .natija .qobiq {
+            max-width: none;
+        }
+
+        .natija header {
+            margin-bottom: .6vh;
+        }
+
+        .natija main {
+            min-height: 93vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1vh 1.5vw;
+        }
+
+        .natija .xabar {
+            font-size: 1.7vh;
+            padding: .4vh 1vw;
+        }
+
+        .natija h1 {
+            font-size: 4vh;
+        }
+
+        .natija h1 + .kichik {
+            font-size: 1.8vh;
+        }
+
+        .natija li {
+            font-size: 1.7vh;
+        }
+
+        .jadvallar {
+            gap: 2vw;
+        }
+
+        .natija table {
+            font-size: 2vh;
+            line-height: 1.2;
+        }
+
+        .natija th,
+        .natija td {
+            padding: .55vh .6vw;
+        }
+
+        .natija input {
+            width: 1.8vh;
+            height: 1.8vh;
+        }
+
+        .natija button {
+            font-size: 2.2vh;
+            padding: 1vh;
+        }
     </style>
 </head>
-
-<body>
+<body class="{{ $fel ? '' : 'natija' }}">
     <div class="qobiq">
         <header><strong>Irregular Verbs</strong><span>Noto'g'ri fe'llar testi</span></header>
         <main>
             @if (session('xabar'))
-                <div class="xabar {{ str_starts_with(session('xabar'), 'Xato') ? 'xato' : 'togri' }}">{{ session('xabar') }}
-                </div>
+                <div class="xabar {{ str_starts_with(session('xabar'), 'Xato') ? 'xato' : 'togri' }}">{{
+                    session('xabar') }}</div>
             @endif
 
             @if ($fel)
@@ -191,17 +363,35 @@
                 </form>
             @else
                 <h1>{{ $test['ball'] }} / {{ count($test['savollar']) }}</h1>
-                <p class="kichik">to'g'ri javob</p>
+                <p class="kichik">to'g'ri javob, {{ count($test['xatolar']) }} ta xato</p>
 
                 @if (count($test['xatolar']))
                     <ul>
                         @foreach ($test['xatolar'] as $xato)
-                            <li><strong>{{ explode(': ', $xato)[0] }}</strong><span>{{ explode(': ', $xato)[1] }}</span></li>
+                            <li><strong>{{ explode(': ', $xato)[0] }}</strong><span>{{ explode(': ', $xato)[1]
+                                }}</span></li>
                         @endforeach
                     </ul>
                 @else
                     <p>Barcha javoblar to'g'ri.</p>
                 @endif
+
+                <div class="jadvallar">
+                    @foreach (array_chunk($fellar, 15, true) as $qism)
+                        <table>
+                            <tr><th>#</th><th>base</th><th>past</th><th>o'zbekcha</th><th>✓</th></tr>
+                            @foreach ($qism as $base => [$past, $uz])
+                                <tr>
+                                    <td>{{ $loop->parent->index * 15 + $loop->iteration }}</td>
+                                    <td class="base">{{ $base }}</td>
+                                    <td class="past">{{ $past }}</td>
+                                    <td class="uz">{{ $uz }}</td>
+                                    <td><input type="checkbox"></td>
+                                </tr>
+                            @endforeach
+                        </table>
+                    @endforeach
+                </div>
 
                 <form method="POST" action="/qayta">
                     @csrf
@@ -211,5 +401,4 @@
         </main>
     </div>
 </body>
-
 </html>
